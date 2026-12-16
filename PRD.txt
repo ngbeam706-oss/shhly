@@ -1,0 +1,1932 @@
+# SHHLY — Product Requirements Document (PRD)
+
+**Product:** Shhly  
+**Category:** Anonymous Temporary Real-Time Chat Application  
+**Document Version:** 1.0  
+**Status:** Initial Development Specification  
+**Platform:** Responsive Web Application  
+**Primary Experience:** Mobile-first  
+**Brand Tagline:** Say less. Share freely.  
+**Room Policy:** Automatically expires 24 hours after creation.
+
+---
+
+# 1. Product Overview
+
+## 1.1 What is Shhly?
+
+Shhly is a lightweight, anonymous, temporary real-time chat application that allows people to communicate through a shared room link without creating an account.
+
+Users can create a room by entering a custom room name in the URL.
+
+For example:
+
+- `shhly.in/friends`
+- `shhly.in/office25`
+- `shhly.in/weekend-plan`
+- `shhly.in/123456`
+
+Anyone who opens an active room link can join the conversation.
+
+Each participant receives a randomly generated anonymous identity, including a display name and avatar.
+
+Every room automatically expires 24 hours after its original creation time. Its messages and associated room data are then removed according to the application's retention policy.
+
+## 1.2 Product Vision
+
+Build a simple, fast, enjoyable, and privacy-conscious temporary communication platform where users can start conversations without registration or complicated setup.
+
+## 1.3 Core Product Principles
+
+1. No account creation.
+2. No login or registration.
+3. No unnecessary onboarding.
+4. No creator approval required to enter a room.
+5. No complicated room creation process.
+6. Real-time text messaging.
+7. Random anonymous identities.
+8. Automatic room expiration after 24 hours.
+9. Mobile-first experience.
+10. Simple and understandable interface.
+
+## 1.4 Target Users
+
+- Friends sharing temporary conversations.
+- Colleagues discussing casual topics.
+- Small groups coordinating plans.
+- People who want a quick conversation without creating accounts.
+- Users who prefer temporary conversations over permanent chat histories.
+
+---
+
+# 2. Brand Identity
+
+## 2.1 Official Brand
+
+**Brand name:** Shhly
+
+**Tagline:** Say less. Share freely.
+
+**Brand personality:**
+- Mysterious
+- Friendly
+- Modern
+- Playful
+- Minimal
+- Privacy-conscious
+
+## 2.2 Approved Logo
+
+The logo supplied by the product owner is the approved brand reference.
+
+It features:
+- Purple anonymous ghost/chat mascot.
+- Finger-to-lips shushing gesture.
+- Bold Shhly wordmark.
+- Purple and lavender gradients.
+- Rounded typography.
+- Speech-bubble visual element.
+
+Do not redesign, replace, distort, or independently recreate the mascot during the initial application development.
+
+### Logo usage
+
+| Placement | Logo treatment |
+|---|---|
+| Landing page header | Full logo or compact wordmark |
+| Chat header | Compact icon + wordmark |
+| Browser favicon | Mascot icon only |
+| Mobile browser | Mascot icon |
+| Loading screen | Mascot icon |
+| Expired room page | Small mascot icon |
+| Footer | Compact wordmark |
+
+### Logo asset requirements
+
+Prepare the following assets from the approved master logo:
+
+- `shhly-logo-transparent.png`
+- `shhly-logo.svg` (vector recreation only if approved)
+- `shhly-icon.png`
+- `favicon.ico`
+- `favicon-32x32.png`
+- `apple-touch-icon.png`
+- `shhly-logo-dark.png`
+- `shhly-logo-light.png`
+
+The master logo should remain unchanged. Any transparent or vector exports must be verified before production use.
+
+---
+
+# 3. Complete Colour System
+
+## 3.1 Primary Theme
+
+**Theme name:** Dark Obsidian + Electric Violet
+
+The application should use a dark visual identity with controlled purple accents.
+
+Avoid:
+- Pure black everywhere.
+- Excessive neon effects.
+- Too many gradients.
+- Bright colours on every component.
+- Low-contrast grey text.
+- Overly large glowing elements.
+
+The design should feel premium and comfortable for extended conversations.
+
+## 3.2 Core Colour Tokens
+
+| Token | Hex Code | Purpose |
+|---|---|---|
+| Primary Background | `#09090B` | Main application background |
+| Secondary Background | `#111116` | Header and secondary sections |
+| Card Background | `#18181F` | Cards and panels |
+| Elevated Surface | `#20202A` | Inputs, menus and elevated UI |
+| Border | `#2B2B35` | Dividers and outlines |
+| Primary Violet | `#8B5CF6` | Main buttons and highlights |
+| Secondary Violet | `#A78BFA` | Secondary accents |
+| Deep Violet | `#6D28D9` | Active and pressed states |
+| Soft Lavender | `#C4B5FD` | Selected highlights |
+| Main Text | `#FAFAFA` | Primary text |
+| Secondary Text | `#A1A1AA` | Supporting text |
+| Muted Text | `#71717A` | Timestamps and hints |
+| Success | `#22C55E` | Connected and successful states |
+| Warning | `#F59E0B` | Expiry warnings |
+| Error | `#EF4444` | Errors and destructive actions |
+| Info | `#38BDF8` | Informational messages |
+
+## 3.3 Gradient System
+
+**Primary CTA gradient**
+
+`linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)`
+
+**Brand gradient**
+
+`linear-gradient(135deg, #C4B5FD 0%, #8B5CF6 55%, #6D28D9 100%)`
+
+**Subtle background glow**
+
+`radial-gradient(circle, rgba(139,92,246,0.14) 0%, rgba(9,9,11,0) 70%)`
+
+**Message highlight**
+
+`linear-gradient(135deg, #28213B 0%, #211B30 100%)`
+
+Gradients should be used selectively, not on every card or surface.
+
+## 3.4 Colour Usage Rules
+
+- Main application background: Primary Background.
+- Cards: Card Background.
+- Input fields: Elevated Surface.
+- Primary buttons: Primary Violet gradient.
+- Secondary buttons: Transparent with Border.
+- User's own message: Muted violet surface.
+- Other participants' messages: Card Background.
+- Connected indicator: Success.
+- Near-expiry indicator: Warning.
+- Expired room: Error.
+- Disabled buttons: Muted grey with reduced opacity.
+
+## 3.5 Typography
+
+**Primary font:** Plus Jakarta Sans  
+**Alternative:** Inter
+
+| Element | Font Size | Weight |
+|---|---:|---:|
+| Main landing heading | 48–64px desktop | 700 |
+| Main landing heading | 34–42px mobile | 700 |
+| Section heading | 24–32px | 700 |
+| Room heading | 20–24px | 700 |
+| Message text | 14–16px | 400 |
+| Button text | 14–16px | 600 |
+| Supporting text | 13–14px | 400 |
+| Timestamp | 11–12px | 400 |
+| Footer text | 12–13px | 400 |
+
+Use comfortable line height and avoid excessively condensed text.
+
+## 3.6 Spacing System
+
+Use a consistent 4px spacing scale.
+
+| Token | Value |
+|---|---:|
+| XS | 4px |
+| SM | 8px |
+| MD | 12px |
+| LG | 16px |
+| XL | 24px |
+| 2XL | 32px |
+| 3XL | 48px |
+| 4XL | 64px |
+
+## 3.7 Border Radius
+
+| Component | Radius |
+|---|---:|
+| Small buttons | 8px |
+| Standard buttons | 12px |
+| Inputs | 12px |
+| Message bubbles | 16px |
+| Cards | 16px |
+| Main panels | 20px |
+| Modal | 20px |
+| Avatar | 50% |
+
+---
+
+# 4. Product Scope
+
+## 4.1 MVP Features
+
+The first release must include:
+
+1. Landing page.
+2. Custom room URL navigation.
+3. Automatic room creation.
+4. Automatic room joining.
+5. Anonymous random identities.
+6. Identity persistence for the same browser and room.
+7. Real-time text messaging.
+8. Message timestamps.
+9. Live participant count.
+10. Share room link.
+11. Copy room link.
+12. 24-hour expiration countdown.
+13. Expired-room screen.
+14. Automatic room cleanup.
+15. Mobile-responsive design.
+16. Connection and error handling.
+17. Basic abuse protection.
+18. Privacy and terms pages.
+
+## 4.2 Features Not Included in MVP
+
+Do not implement these in the first release:
+
+- File sharing.
+- Image sharing.
+- Audio messages.
+- Voice calls.
+- Video calls.
+- User registration.
+- Login.
+- User profiles.
+- Friend lists.
+- Permanent chat history.
+- Group administration.
+- Creator approval.
+- Private messaging between participants.
+- Message reactions.
+- Message editing.
+- Message forwarding.
+- AI chatbot.
+- Social media integration.
+
+The MVP should remain focused on anonymous temporary text communication.
+
+---
+
+# 5. User Journey and Application Routing
+
+## 5.1 Homepage Route
+
+`https://shhly.in/`
+
+The homepage is the landing page.
+
+It must contain a room-name input and a button to open a room.
+
+## 5.2 Room Route
+
+`https://shhly.in/{room-slug}`
+
+Examples:
+
+- `/friends`
+- `/office25`
+- `/project-discussion`
+
+The application must identify the room from the URL.
+
+### Room access logic
+
+**Scenario A: Room does not exist**
+
+1. User opens `/friends`.
+2. Frontend validates the room slug.
+3. Backend checks whether the room exists.
+4. If no room exists, create a room.
+5. Set its creation timestamp.
+6. Set its expiration timestamp to creation time + 24 hours.
+7. Generate an anonymous participant identity.
+8. Join the participant to the room.
+9. Load the chat interface.
+
+**Scenario B: Room exists and is active**
+
+1. User opens the room URL.
+2. Backend retrieves the room.
+3. Check its expiration timestamp.
+4. If active, generate or restore the participant identity.
+5. Join the room.
+6. Load recent messages.
+7. Subscribe to real-time updates.
+
+**Scenario C: Room has expired**
+
+1. User opens the room URL.
+2. Backend identifies the expired status.
+3. Do not create another room automatically.
+4. Display the expired-room screen.
+5. Provide a button to return home.
+
+An expired room slug must not silently become a new room from an old shared link.
+
+## 5.3 Homepage Input Behaviour
+
+The room input should visually display:
+
+`shhly.in/ [ your-room-name ]`
+
+The user enters only the room name.
+
+When clicking **Open Your Room**:
+
+- Trim leading and trailing spaces.
+- Convert letters to lowercase.
+- Validate allowed characters.
+- Reject empty values.
+- Reject reserved routes.
+- Navigate to the normalized room URL.
+
+Do not show a second room-creation form.
+
+## 5.4 Room Slug Validation
+
+Suggested validation:
+
+- Minimum length: 3 characters.
+- Maximum length: 40 characters.
+- Allowed characters: lowercase letters, numbers and hyphens.
+- No spaces.
+- No consecutive hyphens.
+- No leading or trailing hyphens.
+
+Examples:
+
+| Input | Result |
+|---|---|
+| Friends | `friends` |
+| Office 25 | `office-25` |
+| weekend-plan | `weekend-plan` |
+| 123456 | `123456` |
+| My Room! | Reject or normalize punctuation according to validation policy |
+| `ab` | Reject: too short |
+| `my room` | Normalize to `my-room` |
+
+Reserved paths:
+
+- `/about`
+- `/privacy`
+- `/terms`
+- `/contact`
+- `/favicon.ico`
+- `/robots.txt`
+- `/sitemap.xml`
+
+The reserved-path list must be centrally maintained.
+
+---
+
+# 6. Landing Page Requirements
+
+## 6.1 Header
+
+### Components
+
+- Shhly logo.
+- About link.
+- Privacy link.
+- Optional theme preference only if a light theme is later introduced.
+
+No login or registration buttons.
+
+### Desktop layout
+
+Logo aligned left.
+
+Navigation aligned right.
+
+Header height: approximately 72px.
+
+### Mobile layout
+
+Compact logo.
+
+Simple navigation menu if required.
+
+Do not allow the header to consume excessive vertical space.
+
+## 6.2 Hero Section
+
+### Main heading
+
+**Say less. Share freely.**
+
+### Supporting content
+
+Create a temporary room with just a link. Invite your people, chat anonymously, and let the room expire after 24 hours.
+
+### Room input
+
+Placeholder:
+
+`Enter a room name...`
+
+Prefix:
+
+`shhly.in/`
+
+### Primary CTA
+
+**Open Your Room**
+
+Button states:
+
+- Default.
+- Hover.
+- Active.
+- Loading.
+- Disabled.
+- Error.
+
+### Input validation messages
+
+| Condition | Message |
+|---|---|
+| Empty input | Enter a room name to continue. |
+| Invalid characters | Use letters, numbers and hyphens only. |
+| Too short | Room name must contain at least 3 characters. |
+| Too long | Room name cannot exceed 40 characters. |
+| Reserved route | This room name is unavailable. |
+| Network issue | Couldn't open the room. Please try again. |
+
+## 6.3 How It Works
+
+Display three simple steps.
+
+### Step 1 — Create a Room
+
+Choose any available room name and open its link.
+
+### Step 2 — Share & Chat
+
+Share the link with friends or colleagues. Everyone gets an anonymous identity.
+
+### Step 3 — Automatically Expire
+
+The room and its messages are scheduled to expire 24 hours after creation.
+
+Each step should include a simple icon.
+
+## 6.4 Privacy Highlight
+
+Suggested copy:
+
+**No accounts. No profiles. Just a room.**
+
+You can join a room without registering. Room links are accessible to anyone who has them, and conversations are subject to the stated retention policy.
+
+Do not claim complete anonymity or guarantee that no copies or logs exist.
+
+## 6.5 Footer
+
+Include:
+
+- Shhly logo.
+- Tagline.
+- About.
+- Privacy Policy.
+- Terms of Service.
+- Contact.
+- Copyright year.
+
+Footer text:
+
+`Made for conversations that don't need to last forever.`
+
+---
+
+# 7. Chat Room Interface
+
+This is the application's most important screen.
+
+The interface must be simple, clean, and comfortable to use.
+
+## 7.1 Desktop Layout
+
+Suggested maximum content width: 1100px.
+
+Suggested structure:
+
+- Room header.
+- Message history.
+- Composer fixed to the bottom of the chat panel.
+- Optional small connection status.
+
+Do not add unnecessary sidebars.
+
+## 7.2 Chat Header
+
+The header must display:
+
+1. Compact Shhly logo.
+2. Room name.
+3. Live participant count.
+4. Share button.
+5. Expiry countdown.
+6. Optional room information menu.
+
+Example:
+
+`Shhly | #friends | 4 here | 23h 42m left | Share`
+
+### Room name
+
+Display the current room slug.
+
+Allow the user to copy the room name if useful.
+
+### Participant count
+
+Display the number of currently connected participants.
+
+Example:
+
+`4 people here`
+
+This must be based on live presence, not the total number of people who have ever visited.
+
+When no one else is connected:
+
+`Just you here`
+
+Do not expose participants' IP addresses, device details or other private metadata.
+
+### Connection status
+
+Possible states:
+
+- Connected.
+- Reconnecting.
+- Offline.
+- Connection failed.
+
+Use a small status indicator rather than a large alert.
+
+## 7.3 Message Area
+
+The message area must display messages in chronological order.
+
+Each message should include:
+
+- Anonymous avatar.
+- Anonymous display name.
+- Message content.
+- Timestamp.
+
+### Incoming message
+
+- Left aligned.
+- Dark charcoal bubble.
+- Avatar on the left.
+- Display name above the message.
+
+### Current user's message
+
+- Right aligned.
+- Muted violet bubble.
+- Slightly brighter text.
+- Avoid extremely bright neon fills.
+
+### Consecutive messages
+
+If the same person sends multiple messages within a short grouping window:
+
+- Show the avatar and name on the first message.
+- Group the following messages visually.
+- Keep timestamps readable.
+
+### Empty chat state
+
+When a new room has no messages:
+
+Display:
+
+**It's quiet in here...**
+
+Be the first to say something.
+
+### System messages
+
+Optional system events may appear as centered, subtle text:
+
+- Anonymous Fox joined.
+- Anonymous Panda joined.
+
+These events should be generated from room presence changes, not ordinary message content.
+
+Do not flood the conversation with repetitive join/leave events.
+
+## 7.4 Message Timestamp
+
+Show human-readable timestamps.
+
+Examples:
+
+- Just now.
+- 2 min ago.
+- 10 min ago.
+- 1 hour ago.
+
+Use a consistent timezone strategy and store server timestamps in UTC.
+
+## 7.5 Message Composer
+
+The composer should remain at the bottom of the chat interface.
+
+Components:
+
+- Text input.
+- Send button.
+- Optional character counter when approaching the limit.
+
+Placeholder:
+
+`Type a message...`
+
+### Send behaviour
+
+- Enter: Send message.
+- Shift + Enter: New line.
+- Mobile send button: Send message.
+- Blank messages: Reject.
+- Whitespace-only messages: Reject.
+- Sending state: Disable duplicate submissions.
+- Failed submission: Display a retry option.
+
+### Message validation
+
+Recommended MVP limit: 2,000 characters per message.
+
+Also enforce:
+- Server-side validation.
+- Rate limiting.
+- Safe text rendering.
+- Maximum payload size.
+- No executable HTML.
+
+Messages must be rendered as text, not injected HTML.
+
+### Sending states
+
+1. Idle.
+2. Sending.
+3. Sent.
+4. Failed.
+5. Retry available.
+
+Prevent duplicate messages if the client retries after an uncertain network response. Use a client-generated message ID or idempotency key.
+
+## 7.6 Scroll Behaviour
+
+- Automatically scroll to the newest message when the user is already near the bottom.
+- If the user scrolls upward to read older messages, do not forcibly pull them back down.
+- Show a small "New messages" indicator when appropriate.
+- When the user selects that indicator, scroll to the latest message.
+
+## 7.7 Share Room
+
+The share button should open a small share panel or native share sheet.
+
+Display:
+
+- Room URL.
+- Copy link button.
+- Native device share option when supported.
+
+Example:
+
+`https://shhly.in/friends`
+
+### Copy link behaviour
+
+When the user clicks Copy:
+
+1. Copy the complete room URL.
+2. Show a temporary success message.
+3. Change button text to `Copied!`.
+4. Restore its normal state after a short delay.
+
+If clipboard access fails, show a selectable URL with manual-copy instructions.
+
+Never invent or display a URL different from the current room URL.
+
+## 7.8 Room Information
+
+An optional information panel can display:
+
+- Room name.
+- Room creation time.
+- Original expiration time.
+- Remaining time.
+- Room sharing link.
+
+Avoid showing technical database IDs or private participant information.
+
+---
+
+# 8. Anonymous Identity System
+
+## 8.1 Identity Generation
+
+Each participant receives a random display name and avatar.
+
+Examples:
+
+- Anonymous Fox 🦊
+- Anonymous Panda 🐼
+- Silent Owl 🦉
+- Quiet Wolf 🐺
+- Hidden Cat 🐱
+- Mystery Bear 🐻
+- Shadow Rabbit 🐰
+- Whisper Penguin 🐧
+
+Create a predefined collection of adjectives and animal names.
+
+Generate a random combination.
+
+Examples:
+
+`Quiet + Fox = Quiet Fox`
+
+`Hidden + Panda = Hidden Panda`
+
+Use a sufficiently large identity pool to reduce collisions.
+
+## 8.2 Avatar Design
+
+Use illustrated or emoji-based avatars for MVP.
+
+Recommended options:
+
+- Animal emoji avatars.
+- Gradient avatar backgrounds.
+- Simple generated initials as a fallback.
+
+Avoid requiring users to upload profile photos.
+
+## 8.3 Identity Persistence
+
+Identity must be unique to the participant's browser and room.
+
+Recommended behaviour:
+
+- First visit to a room: Generate an identity.
+- Refresh the same room: Restore the identity.
+- Open another room: Generate a different identity.
+- Open the same room on another device: Generate a different identity.
+- Clear browser storage: A new identity may be generated.
+
+Store a room-specific random participant token in browser storage.
+
+Example conceptual key:
+
+`shhly_identity_friends`
+
+Do not store sensitive credentials in a URL or expose private server secrets.
+
+A display name alone must never be treated as authentication.
+
+## 8.4 Identity Collision
+
+If two users receive the same display name:
+
+- The system may allow it, or
+- Add a short random suffix to distinguish them.
+
+Recommended:
+
+`Quiet Fox #42`
+
+Do not expose internal participant IDs.
+
+---
+
+# 9. Room Expiration System
+
+This is a core product requirement and must be implemented carefully.
+
+## 9.1 Expiration Rule
+
+Every room expires exactly 24 hours after its original creation timestamp.
+
+Formula:
+
+`expires_at = created_at + 24 hours`
+
+Example:
+
+- Room created: 10:30 AM.
+- Room expires: 10:30 AM the following day.
+
+## 9.2 Important Rule
+
+The expiration time must never reset.
+
+These actions must not extend the room lifetime:
+
+- New participant joins.
+- New message is sent.
+- Existing participant refreshes.
+- Participant leaves.
+- Participant reconnects.
+- Room link is shared.
+
+The original expiration timestamp is permanent.
+
+## 9.3 Countdown Display
+
+Display a live countdown.
+
+Example:
+
+`23h 45m left`
+
+Recommended display rules:
+
+| Remaining Time | Appearance |
+|---|---|
+| More than 6 hours | Normal muted text |
+| 1–6 hours | Soft amber |
+| 15–60 minutes | Amber warning |
+| Less than 15 minutes | Strong warning |
+| Expired | Expired state |
+
+The countdown should update every second locally, using a server-provided expiration timestamp.
+
+The backend must always make the final expiration decision.
+
+## 9.4 Expired Room Behaviour
+
+When the room expires:
+
+1. Reject new messages.
+2. Reject new participants.
+3. Remove or terminate active room subscriptions.
+4. Display the expired-room page.
+5. Stop the countdown.
+6. Prevent the old URL from recreating the room.
+
+Suggested page content:
+
+**This room has expired.**
+
+The conversation has reached its 24-hour limit.
+
+`Back to Shhly`
+
+## 9.5 Scheduled Cleanup
+
+Use a scheduled server-side job to delete expired data.
+
+The job should:
+
+1. Find expired rooms.
+2. Delete associated messages.
+3. Delete associated membership records.
+4. Delete room records.
+5. Record operational cleanup status without retaining message contents.
+
+Use database cascading deletion where appropriate.
+
+## 9.6 Expiration Enforcement
+
+Scheduled cleanup alone is not enough.
+
+Also check expiry when:
+
+- Opening a room.
+- Joining a room.
+- Sending a message.
+- Fetching messages.
+- Establishing or renewing room access.
+
+This prevents a room from continuing to operate if the scheduled cleanup is delayed.
+
+## 9.7 Expired Slug Reuse
+
+Do not immediately reuse expired room slugs.
+
+Maintain a small room-slug tombstone or equivalent reservation record until the old invitation URL can no longer accidentally recreate the room.
+
+The retention duration for tombstones must be decided before production.
+
+---
+
+# 10. Database Design
+
+Recommended database: Supabase PostgreSQL.
+
+## 10.1 Table: rooms
+
+Stores room information.
+
+| Column | Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| slug | VARCHAR(40) | Unique room slug |
+| status | VARCHAR | active / expired |
+| created_at | TIMESTAMPTZ | Creation timestamp |
+| expires_at | TIMESTAMPTZ | Original expiry timestamp |
+| deleted_at | TIMESTAMPTZ | Optional cleanup tracking |
+
+Rules:
+
+- `slug` must be unique.
+- `created_at` must be generated by the server.
+- `expires_at` must be generated by the server.
+- Clients cannot extend room expiration.
+- Expiration must be calculated from original creation time.
+
+## 10.2 Table: room_members
+
+Stores the minimum membership information required for room participation.
+
+| Column | Type | Description |
+|---|---|---|
+| id | UUID | Internal membership ID |
+| room_id | UUID | Room reference |
+| participant_token_hash | TEXT | Hash of participant credential |
+| display_name | VARCHAR | Anonymous display name |
+| avatar_key | VARCHAR | Avatar identifier |
+| joined_at | TIMESTAMPTZ | First join time |
+| last_seen_at | TIMESTAMPTZ | Optional activity timestamp |
+
+Rules:
+
+- Do not use display names as credentials.
+- Do not expose participant token hashes.
+- Do not store unnecessary device information.
+- Remove membership records during room cleanup.
+
+Presence should be tracked using Supabase Realtime Presence where possible rather than treating historical membership records as active participants.
+
+## 10.3 Table: messages
+
+Stores room messages.
+
+| Column | Type | Description |
+|---|---|---|
+| id | UUID | Message ID |
+| room_id | UUID | Room reference |
+| member_id | UUID | Sender membership |
+| client_message_id | UUID | Idempotency key |
+| content | TEXT | Message content |
+| created_at | TIMESTAMPTZ | Server timestamp |
+
+Rules:
+
+- Enforce maximum message length.
+- Enforce room expiry.
+- Validate membership credentials.
+- Prevent messages from being inserted into expired rooms.
+- Add appropriate indexes.
+- Delete messages when their room expires.
+
+## 10.4 Table: reserved_room_slugs
+
+Optional table for preventing accidental recreation of expired room links.
+
+| Column | Type | Description |
+|---|---|---|
+| slug | VARCHAR(40) | Reserved room slug |
+| reserved_at | TIMESTAMPTZ | Reservation timestamp |
+| release_at | TIMESTAMPTZ | Earliest permitted reuse time |
+
+This table can be simplified or replaced by another tombstone strategy.
+
+## 10.5 Important Indexes
+
+Recommended indexes:
+
+- `rooms.slug`
+- `rooms.expires_at`
+- `messages.room_id`
+- `messages.created_at`
+- `room_members.room_id`
+- `room_members.last_seen_at`
+
+Use a unique constraint on `rooms.slug`.
+
+Room creation must be atomic to avoid duplicate room records when multiple users open the same new slug simultaneously.
+
+---
+
+# 11. Backend and API Requirements
+
+The client must not have unrestricted database access.
+
+Use secure server-side functions, such as Supabase Edge Functions and PostgreSQL RPC functions, for sensitive operations.
+
+## 11.1 Room Creation / Joining
+
+Conceptual operation:
+
+`open_or_join_room(slug)`
+
+Responsibilities:
+
+1. Normalize and validate the slug.
+2. Check for an existing room.
+3. Check the expiry timestamp.
+4. Create a new room if no previous room exists and the slug is eligible.
+5. Generate or validate a participant credential.
+6. Return room details and a secure participant session.
+7. Never reset the expiry timestamp.
+
+Use an atomic transaction or equivalent concurrency-safe operation.
+
+## 11.2 Send Message
+
+Conceptual operation:
+
+`send_message(room_id, participant_token, content, client_message_id)`
+
+Responsibilities:
+
+- Validate room.
+- Validate participant access.
+- Check expiry.
+- Validate message length.
+- Apply rate limits.
+- Reject empty content.
+- Store message with server timestamp.
+- Return the persisted message.
+
+## 11.3 Fetch Messages
+
+Conceptual operation:
+
+`get_room_messages(room_id, participant_session, cursor)`
+
+Responsibilities:
+
+- Verify participant authorization.
+- Verify room status.
+- Return recent messages.
+- Support pagination if needed.
+- Return no messages for expired rooms.
+
+Do not fetch unlimited message history.
+
+## 11.4 Real-Time Subscription
+
+Subscribe to messages for the authorized room only.
+
+Use Supabase Realtime.
+
+The application must:
+
+- Subscribe after successful room access.
+- Unsubscribe on leaving the room.
+- Handle reconnection.
+- Avoid duplicate messages.
+- Stop accepting room events after expiry.
+
+## 11.5 Presence
+
+Use Supabase Realtime Presence.
+
+Presence should reflect active connected participants.
+
+When a participant disconnects, their presence should eventually disappear.
+
+Do not rely on a permanent database member count.
+
+## 11.6 Security Architecture
+
+- Keep Supabase service-role keys on the server only.
+- Enable Row Level Security.
+- Use narrow database permissions.
+- Validate all input on the server.
+- Never trust client-supplied timestamps.
+- Never trust client-supplied room expiration.
+- Never trust a display name as proof of identity.
+- Use secure, room-scoped participant credentials.
+- Avoid placing participant secrets in URLs.
+- Apply rate limits to room creation and messaging.
+
+---
+
+# 12. Security, Privacy and Abuse Prevention
+
+## 12.1 Anonymous Does Not Mean Invisible
+
+Shhly does not require account registration, but this does not mean users are completely anonymous to the infrastructure provider.
+
+Infrastructure may process technical metadata such as connection information and timestamps.
+
+The privacy policy must explain what is collected and how long it is retained.
+
+## 12.2 Room Link Access
+
+Anyone possessing a room link can access that room while it is active.
+
+A predictable slug such as `/office25` is not a secret password.
+
+The product should clearly describe this as link-based access, not private authentication.
+
+For stronger access control in a future release, use high-entropy invitation secrets in shared URLs without requiring a separate entry form.
+
+## 12.3 Message Privacy
+
+Messages may be stored in plaintext in the database during the room's lifetime.
+
+Therefore:
+
+- Do not promise end-to-end encryption unless it is actually implemented.
+- Do not describe the service as completely untraceable.
+- Do not encourage sharing highly sensitive personal or company information.
+- Explain backup and infrastructure log retention separately from room expiry.
+
+## 12.4 Rate Limiting
+
+Recommended initial configurable limits:
+
+| Action | Suggested Limit |
+|---|---|
+| Room creation | 5 per minute per source |
+| Message sending | 5 messages per 5 seconds per participant |
+| Message size | 2,000 characters |
+| Room name | 40 characters |
+| Join attempts | Configurable anti-abuse limit |
+
+These are initial tuning values, not permanent product guarantees.
+
+Implement server-side limits and adjust based on testing.
+
+## 12.5 Abuse Protection
+
+MVP should include:
+
+- Message length limits.
+- Rate limiting.
+- Input validation.
+- Safe rendering.
+- Basic automated abuse detection where practical.
+- A way to contact the service about abuse.
+
+Do not create a complex moderation dashboard unless operational needs justify it.
+
+## 12.6 Privacy Policy
+
+Explain:
+
+- What information is collected.
+- What anonymous identifiers are used.
+- How messages are stored.
+- The 24-hour room expiry rule.
+- Backup retention limitations.
+- Infrastructure logging.
+- How users can report abuse.
+- Contact information.
+- Applicable data protection obligations.
+
+---
+
+# 13. Responsive Design Requirements
+
+The application is mobile-first.
+
+Most users should be able to open a shared room link directly on their phones.
+
+## 13.1 Mobile Layout
+
+Recommended target: 360px–430px viewport widths.
+
+Requirements:
+
+- Full-screen chat interface.
+- Compact header.
+- Room name must not overflow.
+- Countdown should remain readable.
+- Share button must be touch-friendly.
+- Message area should use available vertical space.
+- Composer must remain visible above the mobile keyboard.
+- No horizontal scrolling.
+- Long messages must wrap correctly.
+- Avatars must not shrink excessively.
+
+## 13.2 Tablet Layout
+
+- Use a centered chat panel.
+- Increase message-area width.
+- Maintain readable message bubbles.
+- Avoid stretching messages across the entire screen.
+
+## 13.3 Desktop Layout
+
+Suggested maximum chat width: 1100px.
+
+Use comfortable spacing and a clear visual hierarchy.
+
+Avoid unnecessary columns or side panels.
+
+## 13.4 Touch Targets
+
+Important buttons should generally have a minimum interactive area of 44 × 44 CSS pixels.
+
+Use visible hover, active, focus and disabled states.
+
+---
+
+# 14. UI Components and Their Functionalities
+
+| Component | Responsibility |
+|---|---|
+| Navbar | Logo and navigation |
+| Logo | Brand identity |
+| HeroSection | Main landing message |
+| RoomInput | Accept room slug |
+| PrimaryButton | Open room |
+| HowItWorks | Explain product steps |
+| PrivacyHighlight | Explain access and expiry |
+| Footer | Links and legal pages |
+| ChatHeader | Room identity and controls |
+| RoomName | Display current slug |
+| ParticipantCount | Show live presence |
+| ShareButton | Open sharing options |
+| CopyLinkButton | Copy room URL |
+| ExpiryTimer | Show remaining lifetime |
+| MessageList | Render chronological messages |
+| MessageBubble | Render individual message |
+| AnonymousAvatar | Render avatar |
+| MessageTimestamp | Render time |
+| MessageComposer | Accept message |
+| SendButton | Submit message |
+| ConnectionIndicator | Show connection state |
+| EmptyState | Display initial room message |
+| ExpiredRoom | Show expired state |
+| Toast | Temporary feedback |
+| Modal | Share or confirmation dialog |
+| ErrorState | Show recoverable errors |
+| LoadingState | Show loading feedback |
+
+---
+
+# 15. Animations and Micro-Interactions
+
+Animations should improve clarity and feedback, not distract users.
+
+## 15.1 Landing Page
+
+- Subtle hero background glow.
+- Small button hover transition.
+- Input focus border transition.
+- Smooth section appearance.
+
+## 15.2 Chat Interface
+
+- New message fade-in.
+- Subtle button press feedback.
+- Smooth share modal appearance.
+- Countdown colour transition.
+- Small toast appearance.
+
+## 15.3 Performance
+
+- Prefer CSS transitions.
+- Avoid large animation libraries unless necessary.
+- Respect reduced-motion preferences.
+- Do not animate every incoming message excessively.
+
+---
+
+# 16. Loading, Empty, Error and Offline States
+
+Every important screen must have defined states.
+
+## 16.1 Loading States
+
+Examples:
+
+- Opening room...
+- Connecting...
+- Loading messages...
+- Sending...
+
+Use small loaders or skeleton placeholders.
+
+Avoid a blank screen during loading.
+
+## 16.2 Empty State
+
+Message:
+
+**It's quiet in here...**
+
+Be the first to say something.
+
+## 16.3 Network Disconnection
+
+Display:
+
+**You're disconnected.**
+
+Trying to reconnect...
+
+Do not falsely show a message as sent if the server did not confirm it.
+
+## 16.4 Reconnection
+
+After connectivity returns:
+
+1. Revalidate room access.
+2. Verify the room has not expired.
+3. Restore the real-time subscription.
+4. Fetch messages missed during disconnection.
+5. Reconcile optimistic messages.
+6. Update live presence.
+
+## 16.5 Server Error
+
+Display:
+
+**Something went wrong.**
+
+Please try again in a moment.
+
+Do not display raw database errors or internal server details.
+
+## 16.6 Expired Room
+
+Display the expired-room screen rather than a generic error.
+
+## 16.7 Invalid Room URL
+
+Display:
+
+**This room link isn't valid.**
+
+Return to Shhly.
+
+---
+
+# 17. Accessibility Requirements
+
+- Maintain readable text contrast.
+- Use semantic HTML elements.
+- Provide accessible labels for icon-only buttons.
+- Support keyboard navigation.
+- Provide visible keyboard focus.
+- Ensure the message input has a clear label.
+- Do not communicate status using colour alone.
+- Respect reduced-motion settings.
+- Make error messages understandable.
+- Ensure buttons have sufficient touch targets.
+
+---
+
+# 18. SEO and Browser Requirements
+
+## 18.1 Homepage Metadata
+
+**Title:** Shhly — Anonymous Temporary Chat Rooms
+
+**Description:** Create a temporary chat room, share the link, and chat anonymously. No account required. Rooms expire after 24 hours.
+
+## 18.2 Room Page Metadata
+
+Room pages should not expose conversation content through search engine indexing.
+
+Recommended:
+
+- `noindex` for room pages.
+- Do not include room slugs in public sitemaps.
+- Do not publish message content in metadata.
+- Avoid caching personalized chat responses.
+
+## 18.3 Browser Support
+
+Test current versions of:
+
+- Google Chrome.
+- Microsoft Edge.
+- Mozilla Firefox.
+- Safari.
+- Android Chrome.
+- iOS Safari.
+
+---
+
+# 19. Recommended Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React |
+| Build Tool | Vite |
+| Language | JavaScript / JSX |
+| Styling | Bootstrap + custom CSS |
+| Icons | Lucide React |
+| Backend Platform | Supabase |
+| Database | PostgreSQL |
+| Real-Time | Supabase Realtime |
+| Server Functions | Supabase Edge Functions / PostgreSQL RPC |
+| Authentication | Anonymous room-scoped participant credentials |
+| Hosting | Netlify |
+| Scheduled Cleanup | Supabase Cron / scheduled server job |
+| Version Control | GitHub |
+
+## 19.1 Architecture Recommendation
+
+For MVP, avoid building an unnecessarily complicated backend.
+
+Use Supabase for:
+
+- PostgreSQL database.
+- Real-time messaging.
+- Presence.
+- Secure server functions.
+- Scheduled cleanup.
+
+Use React + Vite for the frontend.
+
+Use Netlify for frontend hosting.
+
+Do not add a separate Express backend unless a specific requirement justifies it.
+
+## 19.2 Environment Variables
+
+Frontend environment:
+
+`VITE_SUPABASE_URL`
+
+`VITE_SUPABASE_ANON_KEY`
+
+Server-side environment:
+
+`SUPABASE_SERVICE_ROLE_KEY`
+
+Any server-side signing secret or participant credential secret must also remain private.
+
+Never expose server-only credentials in frontend code or commit them to GitHub.
+
+---
+
+# 20. Suggested Project Structure
+
+```text
+shhly/
+│
+├── public/
+│   ├── favicon.ico
+│   ├── favicon-32x32.png
+│   ├── apple-touch-icon.png
+│   ├── shhly-logo-transparent.png
+│   ├── shhly-icon.png
+│   └── _redirects
+│
+├── src/
+│   ├── assets/
+│   │   ├── images/
+│   │   ├── icons/
+│   │   └── fonts/
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Logo.jsx
+│   │   ├── RoomInput.jsx
+│   │   ├── ChatHeader.jsx
+│   │   ├── MessageList.jsx
+│   │   ├── MessageBubble.jsx
+│   │   ├── MessageComposer.jsx
+│   │   ├── AnonymousAvatar.jsx
+│   │   ├── ParticipantCount.jsx
+│   │   ├── ExpiryTimer.jsx
+│   │   ├── ShareModal.jsx
+│   │   ├── Toast.jsx
+│   │   ├── LoadingState.jsx
+│   │   └── ConnectionStatus.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── ChatRoom.jsx
+│   │   ├── ExpiredRoom.jsx
+│   │   ├── NotFound.jsx
+│   │   ├── Privacy.jsx
+│   │   ├── Terms.jsx
+│   │   └── About.jsx
+│   │
+│   ├── hooks/
+│   │   ├── useRoom.js
+│   │   ├── useMessages.js
+│   │   ├── usePresence.js
+│   │   └── useConnection.js
+│   │
+│   ├── services/
+│   │   ├── roomService.js
+│   │   ├── messageService.js
+│   │   ├── presenceService.js
+│   │   └── shareService.js
+│   │
+│   ├── lib/
+│   │   └── supabase.js
+│   │
+│   ├── utils/
+│   │   ├── anonymousIdentity.js
+│   │   ├── roomValidation.js
+│   │   ├── roomExpiry.js
+│   │   ├── messageValidation.js
+│   │   └── formatTime.js
+│   │
+│   ├── styles/
+│   │   ├── theme.css
+│   │   ├── global.css
+│   │   ├── landing.css
+│   │   └── chat.css
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── supabase/
+│   ├── migrations/
+│   ├── functions/
+│   │   ├── open-room/
+│   │   ├── send-message/
+│   │   └── cleanup-expired-rooms/
+│   └── config.toml
+│
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+The project structure can be adjusted during implementation, but keep responsibilities separated.
+
+---
+
+# 21. Functional Acceptance Criteria
+
+The application is considered functionally ready when the following conditions are satisfied.
+
+## 21.1 Landing Page
+
+- [ ] Homepage loads successfully.
+- [ ] Approved Shhly logo is displayed.
+- [ ] Brand colours are consistent.
+- [ ] Room input accepts valid slugs.
+- [ ] Empty input is rejected.
+- [ ] Invalid input is rejected or normalized according to the rules.
+- [ ] Open Your Room navigates to the correct URL.
+- [ ] Mobile layout works correctly.
+- [ ] Privacy and Terms pages are accessible.
+
+## 21.2 Room Creation
+
+- [ ] Opening a new valid slug creates one room.
+- [ ] The room receives a server-generated creation timestamp.
+- [ ] Expiration is exactly 24 hours after creation.
+- [ ] Simultaneous requests do not create duplicate rooms.
+- [ ] The first participant can enter immediately.
+
+## 21.3 Room Joining
+
+- [ ] Existing active rooms can be joined.
+- [ ] Anyone possessing the active room link can join.
+- [ ] No account or approval is required.
+- [ ] Refreshing restores the same browser's room identity.
+- [ ] Different rooms use different identities.
+- [ ] Different devices generate independent identities.
+
+## 21.4 Messaging
+
+- [ ] Messages appear in real time.
+- [ ] Messages show the sender's anonymous identity.
+- [ ] Messages show timestamps.
+- [ ] Own and incoming messages look different.
+- [ ] Blank messages are rejected.
+- [ ] Message length is enforced on the server.
+- [ ] Duplicate sends are prevented.
+- [ ] Failed messages can be retried safely.
+- [ ] HTML/script input is rendered safely as text.
+
+## 21.5 Presence
+
+- [ ] Participant count updates when someone joins.
+- [ ] Participant count updates when someone disconnects.
+- [ ] Refreshing does not permanently increase the count.
+- [ ] Historical participants are not counted as currently online.
+
+## 21.6 Sharing
+
+- [ ] Share panel opens.
+- [ ] Correct room link is displayed.
+- [ ] Copy button copies the correct URL.
+- [ ] Success feedback appears.
+- [ ] Manual copy works when clipboard access fails.
+
+## 21.7 Expiration
+
+- [ ] Countdown is visible.
+- [ ] Countdown uses the original expiration timestamp.
+- [ ] Joining does not reset the timer.
+- [ ] Sending messages does not reset the timer.
+- [ ] Expired rooms reject new messages.
+- [ ] Expired rooms reject new joins.
+- [ ] Old room URLs do not silently create replacement rooms.
+- [ ] Cleanup deletes room-associated data.
+- [ ] Expiration is enforced even if the scheduled job is delayed.
+
+## 21.8 Responsive Behaviour
+
+- [ ] Mobile layout works.
+- [ ] Tablet layout works.
+- [ ] Desktop layout works.
+- [ ] Keyboard does not cover the message composer.
+- [ ] No horizontal overflow.
+- [ ] Buttons are touch-friendly.
+
+## 21.9 Security
+
+- [ ] RLS is enabled.
+- [ ] Service-role key is not exposed.
+- [ ] Room access is validated server-side.
+- [ ] Message access is room-scoped.
+- [ ] Participant credentials are protected.
+- [ ] Rate limits are active.
+- [ ] User input is validated.
+- [ ] Private message data is not placed in public metadata.
+
+---
+
+# 22. Important Edge Cases
+
+| Scenario | Expected Behaviour |
+|---|---|
+| Two people open a new slug simultaneously | One room is created |
+| User refreshes the room | Same identity is restored |
+| User opens another room | New identity is generated |
+| User opens expired URL | Expired page |
+| User sends a message at expiry | Server rejects it |
+| Network disconnects | Show reconnecting state |
+| Network reconnects | Revalidate and fetch missed messages |
+| User double-clicks send | Prevent duplicate message |
+| User enters blank message | Reject |
+| Clipboard permission denied | Show manual-copy option |
+| Slug contains spaces | Normalize or reject according to rules |
+| Slug contains invalid symbols | Reject |
+| Room cleanup is delayed | Room access still checks expiry |
+| Two users share the same display name | Distinguish or tolerate collision |
+| Participant leaves | Presence updates |
+| Participant opens room in another browser | New identity |
+| User has an old invitation link | Do not silently recreate expired room |
+
+---
+
+# 23. Non-Functional Requirements
+
+## Performance
+
+- Homepage should load quickly on mobile networks.
+- Avoid unnecessary JavaScript bundles.
+- Lazy-load non-critical assets.
+- Paginate older messages.
+- Avoid repeated full-room database queries.
+- Use efficient indexes.
+- Minimize unnecessary real-time subscriptions.
+
+## Reliability
+
+- Handle network interruptions.
+- Handle database errors gracefully.
+- Use server-generated timestamps.
+- Avoid duplicate room creation.
+- Ensure expiry enforcement does not depend on one scheduled job.
+
+## Scalability
+
+Design database queries and real-time subscriptions so that additional rooms and participants do not require a complete architectural rewrite.
+
+Apply configurable limits to prevent abusive resource consumption.
+
+## Maintainability
+
+- Reusable components.
+- Centralized colour tokens.
+- Centralized validation.
+- Clear service boundaries.
+- Database migrations tracked in version control.
+- Separate development and production environments.
+
+---
+
+# 24. Analytics and Operational Monitoring
+
+Keep analytics minimal and privacy-conscious.
+
+Useful aggregate events:
+
+- Homepage opened.
+- Room creation succeeded.
+- Room join succeeded.
+- Message send succeeded or failed.
+- Room expired.
+- Cleanup succeeded or failed.
+- Reconnection occurred.
+
+Do not collect message contents for analytics.
+
+Avoid unnecessary personal tracking.
+
+Monitor:
+
+- Application availability.
+- API errors.
+- Realtime connection errors.
+- Database resource usage.
+- Scheduled cleanup failures.
+- Rate-limit activity.
+
+---
+
+# 25. Development Roadmap
+
+## Phase 1 — Brand and UI Foundation
+
+- [ ] Initialize React + Vite.
+- [ ] Install Bootstrap and icon library.
+- [ ] Add approved Shhly logo.
+- [ ] Configure fonts.
+- [ ] Configure colour tokens.
+- [ ] Build landing page.
+- [ ] Build responsive header and footer.
+- [ ] Build room input.
+- [ ] Build chat UI with temporary development-only mock data.
+- [ ] Build expired-room UI.
+- [ ] Verify mobile responsiveness.
+
+Mock data must be removed before production. Never use static or random fallback messages to simulate real conversations in production.
+
+## Phase 2 — Database and Room Management
+
+- [ ] Configure Supabase.
+- [ ] Create database migrations.
+- [ ] Create rooms table.
+- [ ] Create room_members table.
+- [ ] Create messages table.
+- [ ] Configure slug uniqueness.
+- [ ] Configure room creation function.
+- [ ] Configure join validation.
+- [ ] Configure secure participant sessions.
+- [ ] Configure RLS.
+
+## Phase 3 — Anonymous Identity
+
+- [ ] Create identity generator.
+- [ ] Create avatar collection.
+- [ ] Generate random display names.
+- [ ] Store room-specific identity.
+- [ ] Restore identity after refresh.
+- [ ] Verify different-room identity behaviour.
+
+## Phase 4 — Real-Time Chat
+
+- [ ] Connect Supabase Realtime.
+- [ ] Implement message submission.
+- [ ] Implement message fetching.
+- [ ] Implement message ordering.
+- [ ] Implement timestamps.
+- [ ] Implement message grouping.
+- [ ] Implement participant presence.
+- [ ] Implement reconnection.
+- [ ] Implement duplicate prevention.
+- [ ] Implement rate limiting.
+
+## Phase 5 — Room Expiration
+
+- [ ] Implement 24-hour expiration calculation.
+- [ ] Implement countdown.
+- [ ] Implement server-side expiry validation.
+- [ ] Implement expired-room screen.
+- [ ] Implement scheduled cleanup.
+- [ ] Implement slug tombstones.
+- [ ] Test delayed cleanup behaviour.
+
+## Phase 6 — Final Polish
+
+- [ ] Implement share functionality.
+- [ ] Implement clipboard fallback.
+- [ ] Implement loading states.
+- [ ] Implement error states.
+- [ ] Implement keyboard handling.
+- [ ] Implement accessibility improvements.
+- [ ] Test on mobile devices.
+- [ ] Test on desktop browsers.
+- [ ] Test security and abuse limits.
+- [ ] Deploy to Netlify.
+- [ ] Configure production domain.
+- [ ] Verify scheduled cleanup in production.
+
+---
+
+# 26. MVP Release Definition
+
+The first public release should contain only the following experience:
+
+A visitor opens Shhly.
+
+They enter a room name.
+
+The room opens automatically.
+
+A random anonymous identity is assigned.
+
+They share the link.
+
+Other people join.
+
+Everyone sends and receives messages in real time.
+
+The room expires 24 hours after its original creation.
+
+The old room link displays an expired-room screen.
+
+That is the complete core product.
+
+Do not delay the MVP by introducing voice, video, file sharing, social networking, accounts or unnecessary administration features.
+
+---
+
+# 27. Final Product Decisions
+
+| Decision | Approved Requirement |
+|---|---|
+| Product name | Shhly |
+| Logo | Owner-approved uploaded logo |
+| Tagline | Say less. Share freely. |
+| Main theme | Dark Obsidian |
+| Accent colour | Electric Violet |
+| Primary font | Plus Jakarta Sans |
+| Frontend | React + Vite |
+| Language | JavaScript / JSX |
+| Styling | Bootstrap + custom CSS |
+| Database | Supabase PostgreSQL |
+| Realtime | Supabase Realtime |
+| Hosting | Netlify |
+| User registration | Not required |
+| User login | Not required |
+| Room creation | Automatic |
+| Room access | Anyone with the active room link |
+| Identity | Random anonymous name and avatar |
+| Identity persistence | Per browser and room |
+| Messaging | Text only |
+| Message limit | 2,000 characters |
+| Room lifetime | 24 hours |
+| Timer reset | Never |
+| Expired URL | Expired-room screen |
+| Cleanup | Scheduled server-side deletion |
+| File sharing | Not in MVP |
+| Voice/video | Not in MVP |
+
+---
+
+# 28. Final Product Experience
+
+Shhly should feel like a small, comfortable, temporary space for conversations.
+
+The user should never need to understand how the backend works.
+
+They should not need an account.
+
+They should not need to configure a room.
+
+They should not need to wait for approval.
+
+The entire experience should be:
+
+**Open → Share → Chat → Expire**
+
+The application should remain lightweight, visually polished, privacy-conscious and reliable.
+
+**Shhly — Say less. Share freely.**

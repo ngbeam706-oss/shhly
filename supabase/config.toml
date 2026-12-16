@@ -1,0 +1,33 @@
+project_id = "shhly"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[realtime]
+enabled = true
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+inspector_port = 8083
+
+[functions.open-room]
+verify_jwt = false
+
+[functions.get-messages]
+verify_jwt = false
+
+[functions.send-message]
+verify_jwt = false
+
+[functions.cleanup-expired-rooms]
+verify_jwt = false
