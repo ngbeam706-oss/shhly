@@ -101,7 +101,7 @@ export async function verifyRoomJwt(token: string): Promise<RoomJwtPayload | nul
     const valid = await crypto.subtle.verify(
       'HMAC',
       key,
-      fromBase64Url(sigB64),
+      fromBase64Url(sigB64) as unknown as BufferSource,
       encoder.encode(signingInput)
     );
     if (!valid) return null;

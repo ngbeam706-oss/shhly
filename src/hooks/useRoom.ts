@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
 import { openOrJoinRoom, RoomApiError } from '@/services/roomService';
 import {
   clearStoredRoomIdentity,
@@ -46,10 +45,6 @@ export function useRoom(slug: string) {
           display_name: res.member.display_name,
           avatar_key: res.member.avatar_key,
         });
-
-        if (supabase) {
-          await supabase.realtime.setAuth(res.realtime_jwt);
-        }
 
         setRoom(res.room);
         setMember(res.member);
